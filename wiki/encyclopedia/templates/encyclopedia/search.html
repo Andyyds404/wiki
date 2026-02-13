@@ -1,0 +1,21 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Search Results
+{% endblock %}
+
+{% block body %}
+    <h1>Search Results for "{{ want }}"</h1>
+    
+    {% if results %}
+        <ul>
+            {% for result in results %}
+                <li><a href="{% url 'entry' title=result %}">{{ result }}</a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No results found for "{{ want }}"</p>
+    {% endif %}
+    
+    <a href="{% url 'index' %}" class="btn btn-secondary">Return to Home</a>
+{% endblock %}
